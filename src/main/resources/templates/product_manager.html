@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manajemen Produk</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+        form { border: 1px solid #ccc; padding: 15px; background: #f9f9f9; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .form-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 100px; }
+    </style>
+</head>
+<body>
+
+    <h2>Form Input Produk</h2>
+    <p>Ini adalah fitur input manual Anda untuk Create dan Update.</p>
+
+    <form th:action="@{/products/save}" th:object="${product}" method="post">
+        
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label for="name">Nama Produk:</label>
+            <input type="text" th:field="*{name}" id="name" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Harga:</label>
+            <input type="number" step="any" th:field="*{price}" id="price" required>
+        </div>
+        <div>
+            <button type="submit">Simpan Produk</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Produk (Read)</h2>
+    <p>Ini adalah fitur Read, Update, dan Delete.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Produk</th>
+                <th>Harga</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="prod : ${products}">
+                <td th:text="${prod.id}">1</td>
+                <td th:text="${prod.name}">Buku</td>
+                <td th:text="${prod.price}">5000</td>
+                <td>
+                    <a th:href="@{/products/edit/{id}(id=${prod.id})}">Edit</a>
+                    &nbsp;
+                    <a th:href="@{/products/delete/{id}(id=${prod.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

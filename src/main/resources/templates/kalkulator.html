@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Persegi Panjang</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        form { margin-bottom: 20px; }
+        div { margin-bottom: 10px; }
+        label { display: inline-block; width: 100px; }
+        .hasil { border: 1px solid #ccc; padding: 15px; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h2>Kalkulator Bentuk</h2>
+    <p>Silakan masukan nilai panjang dan lebar.</p>
+
+    <form th:action="@{/persegi/hitung}" method="post">
+        <div>
+            <label for="p">Panjang (p):</label>
+            <input type="number" step="any" name="p" id="p" required>
+        </div>
+        <div>
+            <label for="l">Lebar (l):</label>
+            <input type="number" step="any" name="l" id="l" required>
+        </div>
+        <div>
+            <button type="submit">Hitung</button>
+        </div>
+    </form>
+
+    <div th:if="${hasil}" class="hasil">
+        <h3>Hasil Perhitungan:</h3>
+        <p>
+            Tipe Bentuk: <strong th:text="${hasil.tipeBentuk}"></strong>
+        </p>
+        <p>
+            Keliling: <strong th:text="${hasil.keliling}"></strong>
+        </p>
+        <p>
+            Luas: <strong th:text="${hasil.luas}"></strong>
+        </p>
+        <small>
+            (Input: Panjang = <span th:text="${hasil.inputPanjang}"></span>, 
+            Lebar = <span th:text="${hasil.inputLebar}"></span>)
+        </small>
+    </div>
+
+</body>
+</html>
